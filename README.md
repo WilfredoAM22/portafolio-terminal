@@ -1,96 +1,88 @@
 # Portafolio interactivo
 
-Portafolio personal desarrollado con React y Vite, con una interfaz temática de terminal interactiva. Permite explorar el perfil mediante comandos como `help`, `about`, `skills`, `projects`, `contact`, `clear` y `download-cv`, además de iniciar conversaciones mediante `escribeme`.
+Portafolio personal de Wilfredo Alexis Mariano, construido con React 19 y Vite 8. La interfaz combina una estética Blueprint industrial con una terminal interactiva y se adapta a escritorio y móvil. La navegación es local y se controla con el estado de React; no usa un router.
 
-El contenido del perfil está en `src/data/portfolioContent.js`; los comandos y enlaces sociales se configuran en `src/data/command.js` y `src/data/socialLinks.js`. La bienvenida se configura en `src/data/terminalLines.js` como objetos `{ tipo: 'comando' | 'respuesta', texto: '...' }`.
+## Modos de visualización
 
-La interfaz separa la ventana, las sugerencias de comandos y el footer en componentes independientes. Los efectos de sonido se activan después de la primera interacción del usuario, según las restricciones del navegador. La animación respeta la preferencia del sistema para reducir movimiento.
+- **Welcome:** saludo en terminal y paneles de perfil, stack, proyectos y contacto.
+- **Interactive:** lista seleccionable y ficha de detalle para perfil, tecnologías, proyectos, contacto y ayuda. Los comandos y selecciones llevan la ficha a la vista con scroll.
+- **CLI:** terminal con historial, entrada de comandos y accesos rápidos generados desde la misma lista de comandos.
 
-Javita, la mascota de la terminal, ofrece sugerencias tras seis segundos de inactividad y reacciona a los comandos. Su ilustración SVG se comparte con `public/favicon.svg`; se oculta en pantallas de hasta 480 px y respeta `prefers-reduced-motion`.
+En pantallas pequeñas las columnas se apilan. Los indicadores F1–F5 son etiquetas visuales de navegación; las teclas de función del navegador no se interceptan. La tipografía Share Tech Mono se carga desde un archivo local y las animaciones respetan `prefers-reduced-motion`.
 
-## Tecnologías
+## Comandos
 
-- React
-- Vite
-- JavaScript
-- CSS3
-- Spring Boot (backend en un repositorio independiente)
+La lista disponible se define en `src/data/command.js` y alimenta tanto `help` como los accesos del CLI. Actualmente hay 12 comandos y no hay alias:
 
-## Arquitectura
+| Comando | Uso |
+| --- | --- |
+| `help` | Muestra los comandos disponibles. |
+| `about` | Muestra el perfil y el enfoque de ingeniería. |
+| `skills` | Muestra el stack y las competencias. |
+| `projects` | Lista los proyectos. |
+| `projects --open <slug>` | En Interactive abre un proyecto existente; los slugs disponibles están en `src/data/portfolioContent.js`. |
+| `download-cv` | Solicita una opción: `1` inglés, `2` español, `3` ambos; `cancelar` aborta. |
+| `contact` | Muestra el estado de contacto y enlaces sociales clicables. |
+| `escribeme` | Inicia el formulario de contacto en CLI o abre su vista en Interactive. |
+| `cancelar` | Aborta el formulario o selector activo; fuera de un flujo informa que no hay ninguno. |
+| `clear` | Reinicia el historial del CLI y vuelve a mostrar los comandos; en Interactive abre la ayuda. |
+| `exit` | Vuelve al modo Welcome. |
+| `rm -rf` | Simulación visual de destrucción y reinicio del portafolio, con un efecto de glitch temporal. No ejecuta operaciones ni modifica archivos. |
+| `credits` | Muestra las tecnologías y notas de arquitectura. |
 
-El proyecto está organizado en dos repositorios independientes:
+El flujo `escribeme` solicita nombre, correo, asunto y mensaje; valida el correo y permite enviar con `enviar` o abortar con `cancelar`. En caso de fallo se puede reintentar con `reintentar`.
 
-- **Frontend:** aplicación desarrollada con React y Vite.
-- **Backend:** API REST desarrollada con Spring Boot, encargada de procesar los mensajes enviados desde el formulario de contacto.
+Los botones del dock y la ayuda usan la lista de comandos existente. No se añaden comandos mediante parámetros; `projects --open` solo acepta slugs presentes en los datos.
 
-El frontend se comunica con el backend mediante peticiones HTTP. Esta separación permite mantener la interfaz y la lógica del servidor de manera independiente.
+## Datos y estructura
 
-**Repositorio del backend:** Esta en el repositorio https://github.com/WilfredoAM22/portfolio-api
-## Funcionalidades
+- `src/App.jsx`: cabecera, selector de modo y panel de Welcome.
+- `src/components/Terminal/Terminal.jsx`: navegación, comandos y flujos de CV y contacto.
+- `src/components/Terminal/TerminalHistory.jsx`: historial y escritura de la salida.
+- `src/data/portfolioContent.js`: perfil, habilidades, proyectos y textos de contacto.
+- `src/data/command.js`: comandos y descripciones.
+- `src/data/socialLinks.js`: enlaces sociales.
+- `src/data/terminalLines.js`: secuencia de inicio.
+- `src/components/styles/variables.css` y `terminal.css`: tokens Blueprint y estilos responsive.
 
-- Terminal interactiva con ejecución de comandos.
-- Navegación por las diferentes secciones del perfil.
-- Historial y sugerencias de comandos.
-- Javita, mascota interactiva con reacciones y sugerencias.
-- Efectos de sonido.
-- Interfaz adaptable a diferentes tamaños de pantalla.
-- Compatibilidad con preferencias de movimiento reducido.
-- Formulario de contacto conectado a una API externa.
+El contenido del portafolio incluye dos proyectos: `courier-logistics-api` y `motor-conciliacion-pagos`.
 
-## Requisitos
+## Requisitos y desarrollo local
 
-- Node.js
-- npm
-- Git
-
-## Instalación y ejecución
-
-Clona el repositorio:
-
-```sh
-git clone https://github.com/WilfredoAM22/cli-portfolio.git
-```
-
-Accede al proyecto:
+Se requiere Node.js y npm.
 
 ```sh
-cd cli-portfolio
-```
-
-Instala las dependencias:
-
-```sh
+git clone https://github.com/WilfredoAM22/portafolio-terminal.git
+cd portafolio-terminal
 npm install
-```
-
-Inicia el servidor de desarrollo:
-
-```sh
 npm run dev
 ```
 
-## Configuración del backend
+Otros comandos útiles:
 
-El formulario envía una petición `POST` a la URL configurada en `VITE_CONTACT_API_URL`.
+```sh
+npm run build       # Compilación de producción
+npm run preview     # Previsualizar la compilación
+npm run lint        # Oxlint
+npm run test:unit   # Vitest
+npm run test:ui     # Playwright en modo UI
+```
 
-Copia `.env.example` a `.env.local` y define la URL del endpoint de tu backend:
+## Servicio de contacto
+
+El formulario envía un `POST` con `name`, `email`, `subject` y `message` a `VITE_CONTACT_API_URL`. Copia `.env.example` a `.env.local` y configura la URL:
 
 ```env
 VITE_CONTACT_API_URL=https://tu-dominio.example/api/contact
 ```
 
-El endpoint debe aceptar JSON con los campos:
+El endpoint debe aceptar JSON y responder con un estado HTTP exitoso (`2xx`). Las credenciales del proveedor de correo deben permanecer en el backend, nunca en el frontend. Si no se configura la URL o el servicio falla, la interfaz muestra el error y permite reintentar.
 
-- `name`
-- `email`
-- `subject`
-- `message`
+El backend es un proyecto independiente: [portfolio-api](https://github.com/WilfredoAM22/portfolio-api).
 
-Debe procesar el envío del correo y responder con un estado HTTP exitoso (`2xx`).
+## Recursos pendientes
 
-Las credenciales del proveedor de correo deben permanecer en el backend, nunca en variables `VITE_` ni en el navegador.
+Los PDF no están incluidos en este repositorio. Para habilitar las descargas, coloca estos archivos en `public/documents/`:
 
-Si la URL no está configurada o el servicio falla, la terminal informa el error y permite reintentar.
-
-## Currículum
-Los archivos PDF del currículum no están incluidos en este repositorio.
+- `Wilfredo_Alexis_Mariano_CV_EN.pdf`
+- `Wilfredo_Alexis_Mariano_CV_ES.pdf`

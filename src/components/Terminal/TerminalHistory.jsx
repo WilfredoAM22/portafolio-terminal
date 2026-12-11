@@ -5,29 +5,19 @@ import {
     RespuestaApareciendo,
 } from './TerminalWelcome.jsx';
 
-export default function TerminalHistory({history, sonido, onTypingChange, onContactComplete}) {
+export default function TerminalHistory({history, sonido, onTypingChange}) {
     const [activeLineIndex, setActiveLineIndex] = useState(0);
     const lines = history;
     const complete = activeLineIndex >= lines.length;
-
-    const advanceLine = useCallback(() => {
-        setActiveLineIndex((index) => index + 1);
-    }, []);
-
-    const completeLine = useCallback(() => {
-        if (
-            activeLineIndex % 2 === 1
-            && history[activeLineIndex - 1]?.texto === 'contact'
-        ) {
-            onContactComplete?.();
-        }
-        advanceLine();
-    }, [activeLineIndex, advanceLine, history, onContactComplete]);
-
+    const advanceLine = useCallback(() => {setActiveLineIndex((index) => index + 1);}, []);
+    const completeLine = useCallback(() => {advanceLine();}, [advanceLine]);
     useEffect(() => {
         onTypingChange(!complete);
-    }, [complete, onTypingChange]);
 
+        return () => {
+            onTypingChange(false);
+        };
+    }, [complete, onTypingChange]);
     return (
         <>
             {lines.slice(0, activeLineIndex).map((line, index) => (
@@ -39,15 +29,13 @@ export default function TerminalHistory({history, sonido, onTypingChange, onCont
                         key={activeLineIndex}
                         linea={lines[activeLineIndex]}
                         sonido={sonido}
-                        onComplete={completeLine}
-                    />
+                        onComplete={completeLine}/>
                     : <LineaEscribiendo
                         key={activeLineIndex}
                         linea={lines[activeLineIndex]}
                         sonido={sonido}
                         sonidoFinal={lines[activeLineIndex].sonidoFinal}
-                        onComplete={completeLine}
-                    />
+                        onComplete={completeLine}/>
             )}
         </>
     );

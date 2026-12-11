@@ -1,5 +1,9 @@
 let audioContext;
+let salidaMaestra;
 const noiseBuffers = new Map();
+
+// Sube o baja el volumen de TODOS los sonidos desde un solo lugar.
+const VOLUMEN_GENERAL = 1.6;
 
 function getAudioContext() {
     if (!audioContext) {
@@ -8,6 +12,11 @@ function getAudioContext() {
             return null;
         }
         audioContext = new AudioContextClass();
+
+        const compresor = audioContext.createDynamicsCompressor();
+        salidaMaestra = audioContext.createGain();
+        salidaMaestra.gain.value = VOLUMEN_GENERAL;
+        salidaMaestra.connect(compresor).connect(audioContext.destination);
     }
     return audioContext;
 }
@@ -46,7 +55,7 @@ function tono(context, {type = 'sine', from, to = from, start = 0, duration, vol
     gain.gain.setValueAtTime(volume, begin);
     gain.gain.exponentialRampToValueAtTime(0.0001, begin + duration);
 
-    oscillator.connect(gain).connect(context.destination);
+    oscillator.connect(gain).connect(salidaMaestra);
     oscillator.start(begin);
     oscillator.stop(begin + duration);
 }
@@ -71,7 +80,7 @@ function ruido(
     gain.gain.setValueAtTime(volume, begin);
     gain.gain.exponentialRampToValueAtTime(0.0001, begin + duration);
 
-    source.connect(filter).connect(gain).connect(context.destination);
+    source.connect(filter).connect(gain).connect(salidaMaestra);
     source.start(begin);
     source.stop(begin + duration);
 }
@@ -253,32 +262,108 @@ export function sonidoExito() {
     });
 }
 
-export function sonidoListo() {
+
+/* ---------- Sonidos de la lógica nueva (modo INTERACTIVE, arranque y cambio de modo) ---------- */
+
+// Cambio de vista (help, about, skills, projects, contact, escribeme): clic suave + tono corto ascendente.
+export function sonidoNavegar() {
     const context = contextoActivo();
     if (!context) {
         return;
     }
 
-    tono(context, {from: 1046.5, start: 0, duration: 0.1, volume: 0.04});
-    tono(context, {from: 1567.98, start: 0.1, duration: 0.22, volume: 0.035});
+    ruido(context, {duration: 0.03, frequency: 1200, volume: 0.05});
+    tono(context, {type: 'triangle', from: 600, to: 840, duration: 0.07, volume: 0.03});
 }
 
-export function sonidoJavita() {
+// Abrir el detalle de un proyecto: tres notas rápidas subiendo (sensación de "abrir").
+export function sonidoAbrirProyecto() {
     const context = contextoActivo();
     if (!context) {
         return;
     }
 
-    tono(context, {from: 900, to: 1500, duration: 0.09, volume: 0.04});
-    tono(context, {from: 1500, to: 1100, start: 0.08, duration: 0.1, volume: 0.035});
+    ruido(context, {duration: 0.03, frequency: 1500, volume: 0.04});
+    [392, 587.33, 880].forEach((frequency, index) => {
+        tono(context, {
+            type: 'triangle',
+            from: frequency,
+            start: index * 0.06,
+            duration: 0.12,
+            volume: 0.035,
+        });
+    });
+}
+
+// Botones "← inicio" y "← projects": dos tonos bajando.
+export function sonidoVolver() {
+    const context = contextoActivo();
+    if (!context) {
+        return;
+    }
+
+    ruido(context, {duration: 0.03, frequency: 900, volume: 0.04});
+    [660, 495].forEach((frequency, index) => {
+        tono(context, {
+            type: 'triangle',
+            from: frequency,
+            start: index * 0.07,
+            duration: 0.09,
+            volume: 0.03,
+        });
+    });
+}
+
+
+// Entrada al modo CLI: pulso de "terminal despertando" con bips cuadrados.
+export function sonidoModoCli() {
+    const context = contextoActivo();
+    if (!context) {
+        return;
+    }
+
+    ruido(context, {duration: 0.06, frequency: 1000, volume: 0.08});
+    tono(context, {type: 'square', from: 440, duration: 0.05, volume: 0.025});
+    tono(context, {type: 'square', from: 880, start: 0.06, duration: 0.05, volume: 0.025});
+}
+
+export function sonidoModoInteractivo() {
+    sonidoNavegar();
+}
+
+
+// Cada línea [ok] del arranque. El tono sube con el índice; la última suma una quinta.
+export function sonidoBootPaso(indice = 0, esUltimo = false) {
+    const context = contextoActivo();
+    if (!context) {
+        return;
+    }
+
+    const frequency = 880 + indice * 110;
+    ruido(context, {duration: 0.02, frequency: 3000, volume: 0.025});
+    tono(context, {from: frequency, duration: 0.05, volume: 0.015});
+
+    if (esUltimo) {
+        tono(context, {from: frequency * 1.5, start: 0.05, duration: 0.2, volume: 0.025});
+    }
 }
 
 let aperturaReproducida = false;
 let aperturaEsperandoGesto = false;
 
 function efectoApertura(context) {
-    tono(context, {from: 330, to: 495, start: 0, duration: 0.22, volume: 0.04});
-    tono(context, {from: 495, to: 740, start: 0.16, duration: 0.32, volume: 0.035});
+    ruido(context, {
+        duration: 0.4,
+        frequency: 300,
+        endFrequency: 2500,
+        q: 2,
+        volume: 0.07,
+    });
+    tono(context, {type: 'triangle', from: 220, to: 440, duration: 0.35, volume: 0.04});
+
+    // Campanitas finales con caída larga
+    tono(context, {from: 880, start: 0.3, duration: 0.6, volume: 0.04});
+    tono(context, {from: 1318.5, start: 0.4, duration: 0.7, volume: 0.03});
 }
 
 export function sonidoApertura() {
