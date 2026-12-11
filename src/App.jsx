@@ -2,6 +2,12 @@ import {useState} from 'react';
 import './components/styles/terminal.css';
 import useAudioUnlock from './hooks/useAudioUnlock.js';
 import Terminal from './components/Terminal/Terminal.jsx';
+import {
+    activarAudio,
+    sonidoModoCli,
+    sonidoModoInteractivo,
+    sonidoVolver,
+} from './components/Terminal/sonido.js';
 import {portfolioContent} from './data/portfolioContent.js';
 import {socialLinks} from './data/socialLinks.js';
 
@@ -83,6 +89,18 @@ const App = () => {
     useAudioUnlock();
 
     const handleModeChange = (mode) => {
+        const currentMode = appMode === 'WELCOME' ? 'WELCOME' : interactionMode;
+        if (mode === currentMode) return;
+
+        const sound = mode === 'CLI'
+            ? sonidoModoCli
+            : mode === 'INTERACTIVE'
+                ? sonidoModoInteractivo
+                : sonidoVolver;
+        void activarAudio()
+            .then(sound)
+            .catch((error) => console.warn('No se pudo reproducir el sonido de navegación:', error));
+
         if (mode === 'WELCOME') {
             setAppMode('WELCOME');
             return;

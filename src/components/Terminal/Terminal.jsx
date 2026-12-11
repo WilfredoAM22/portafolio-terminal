@@ -22,6 +22,7 @@ import {
     sonidoExito,
     sonidoFalloEnvio,
     sonidoNavegar,
+    sonidoVolver,
     sonidoTecla,
 } from './sonido.js';
 import TerminalHistory from './TerminalHistory.jsx';
@@ -443,7 +444,7 @@ function Terminal({
             if (error) {
                 efecto = sonidoError;
             } else if (normalizedCommand === 'exit') {
-                efecto = null;
+                efecto = sonidoVolver;
             } else if (normalizedCommand === 'cancelar') {
                 efecto = sonidoCancelar;
             } else if (isOpeningProject) {
@@ -745,10 +746,10 @@ function Terminal({
         const item = interactiveItems[index];
         if (!item) return;
         const params = {itemIndex: index};
-        if (activeView === 'projects') {
-            params.slug = item.slug;
+        if (index !== selectedIndex) {
             reproducir(sonidoNavegar);
         }
+        if (activeView === 'projects') params.slug = item.slug;
         navigateTo(activeView, route.command, params);
     };
     const moveSelection = (offset) => {
@@ -906,7 +907,10 @@ function Terminal({
                         {activeView === 'projects' && activeProject && (
                             <ProjectDetailView
                                 project={activeProject}
-                                onBackToProjects={() => navigateTo('projects')}
+                                onBackToProjects={() => {
+                                    reproducir(sonidoVolver);
+                                    navigateTo('projects');
+                                }}
                                 onPrevious={() => moveSelection(-1)}
                                 onNext={() => moveSelection(1)}
                                 hasPrevious={selectedIndex > 0}

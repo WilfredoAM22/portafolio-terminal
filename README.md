@@ -8,7 +8,7 @@ Portafolio personal de Wilfredo Alexis Mariano, construido con React 19 y Vite 8
 - **Interactive:** lista seleccionable y ficha de detalle para perfil, tecnologías, proyectos, contacto y ayuda. Los comandos y selecciones llevan la ficha a la vista con scroll.
 - **CLI:** terminal con historial, entrada de comandos y accesos rápidos generados desde la misma lista de comandos.
 
-En pantallas pequeñas las columnas se apilan. Los indicadores F1–F5 son etiquetas visuales de navegación; las teclas de función del navegador no se interceptan. La tipografía Share Tech Mono se carga desde un archivo local y las animaciones respetan `prefers-reduced-motion`.
+En pantallas pequeñas las columnas se apilan. Los indicadores F1–F5 son etiquetas visuales de navegación; las teclas de función del navegador no se interceptan. La tipografía Share Tech Mono se carga desde un archivo local y las animaciones respetan `prefers-reduced-motion`. Los sonidos de navegación se activan después de la interacción del usuario.
 
 ## Comandos
 
