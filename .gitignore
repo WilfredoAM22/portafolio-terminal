@@ -34,3 +34,7 @@ dist-ssr
 /playwright/.cache/
 /playwright/.auth/
 /public/documents/
+!/public/documents/
+/public/documents/*
+!/public/documents/Wilfredo_Alexis_Mariano_CV_EN.pdf
+!/public/documents/Wilfredo_Alexis_Mariano_CV_ES.pdf
