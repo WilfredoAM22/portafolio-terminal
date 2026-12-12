@@ -65,8 +65,8 @@ function WelcomeDashboard() {
                     <a className="key-button key-button--accent" href="/documents/Wilfredo_Alexis_Mariano_CV_ES.pdf" download>
                         Descargar CV (ES)
                     </a>
-                    <a className="key-button" href="/documents/Wilfredo_Alexis_Mariano_CV_EN.pdf" target="_blank" rel="noopener noreferrer">
-                        CV (EN) ↗
+                    <a className="key-button" href="/documents/Wilfredo_Alexis_Mariano_CV_EN.pdf" download>
+                        Descargar CV (EN)
                     </a>
                     {socialLinks.map((social) => (
                         <a className="key-button" href={social.url} key={social.nombre} target="_blank" rel="noopener noreferrer">

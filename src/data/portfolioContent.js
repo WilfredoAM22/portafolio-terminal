@@ -20,7 +20,7 @@ export const portfolioContent = {
     ],
 
     skills: [
-        'Backend · APIs REST · Event-driven',
+        'Backend · APIS REST · Event-driven',
         '• Lenguaje y framework: Java 21, Spring Boot, Spring Data JPA / Hibernate',
         '• Mensajería y datos: Kafka, PostgreSQL, Redis',
         '• Calidad y entrega: JUnit 5, GitHub Actions (CI)',
@@ -29,7 +29,7 @@ export const portfolioContent = {
 
 
     projects: [
-    'Bienvenido a mis proyectos. APIs empresariales, sistemas distribuidos y soluciones diseñadas con buenas prácticas de ingeniería.',
+    'Bienvenido a mis proyectos. APIS empresariales, sistemas distribuidos y soluciones diseñadas con buenas prácticas de ingeniería.',
 
     'Cada repositorio refleja mi enfoque en arquitectura limpia, trazabilidad, gestión de estados y calidad del código.',
 
