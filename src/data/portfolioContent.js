@@ -2,15 +2,14 @@ export const portfolioContent = {
     whoami: {
         greeting: 'Hola, soy Wilfredo.',
         subtitle: 'Backend Developer especializado en Java y Spring Boot.',
-        tagline: 'Backend Developer especializado en Java y Spring Boot.',
-        summary: 'Transformo reglas de negocio complejas en APIs robustas, seguras y mantenibles.'
+        tagline: 'Arquitectura limpia · APIs REST · Sistemas distribuidos',
+        summary: 'Transformo reglas de negocio complejas en APIs robustas, seguras y mantenibles.',
     },
 
     about: [
-        'Soy Wilfredo Alexis Mariano, desarrollador backend con enfoque en Java y Spring Boot.',
-        'Disfruto resolver problemas lógicos, modelar datos y escribir código claro, buscando mejorar continuamente mis habilidades en arquitectura y sistemas distribuidos.',
+        'Soy Wilfredo Alexis Mariano, desarrollador backend enfocado en el ecosistema Java y Spring Boot.',
+        'Disfruto resolver problemas lógicos, modelar datos y escribir código limpio, profundizando continuamente en arquitectura de software y sistemas distribuidos.',
     ],
-
 
     skillTags: [
         'Java 21',
