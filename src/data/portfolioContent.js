@@ -2,8 +2,8 @@ export const portfolioContent = {
     whoami: {
         greeting: 'Hola, soy Wilfredo.',
         subtitle: 'Backend Developer especializado en Java y Spring Boot.',
-        tagline: 'Arquitectura limpia · APIs REST · Sistemas distribuidos',
-        summary: 'Transformo reglas de negocio complejas en APIs robustas, seguras y mantenibles.',
+        tagline: 'Arquitectura limpia · API REST · Sistemas distribuidos',
+        summary: 'Transformo reglas de negocio complejas en API robustas, seguras y mantenibles.',
     },
 
     about: [
@@ -19,27 +19,26 @@ export const portfolioContent = {
     ],
 
     skills: [
-        'Backend · APIS REST · Event-driven',
+        'Backend · API REST · Event-driven',
         '• Lenguaje y framework: Java 21, Spring Boot, Spring Data JPA / Hibernate',
         '• Mensajería y datos: Kafka, PostgreSQL, Redis',
         '• Calidad y entrega: JUnit 5, GitHub Actions (CI)',
         '• Frontend: React, TypeScript',
     ],
 
-
     projects: [
-    'Bienvenido a mis proyectos. APIS empresariales, sistemas distribuidos y soluciones diseñadas con buenas prácticas de ingeniería.',
+        'Bienvenido a mis proyectos. API empresariales, sistemas distribuidos y soluciones diseñadas con buenas prácticas de ingeniería.',
 
-    'Cada repositorio refleja mi enfoque en arquitectura limpia, trazabilidad, gestión de estados y calidad del código.',
+        'Cada repositorio refleja mi enfoque en arquitectura limpia, trazabilidad, gestión de estados y calidad del código.',
 
-    '[01] courier-logistics-api — Motor de cotización aduanal (DGA) y trazabilidad logística con máquina de estados (Java 21 · Spring Boot · JPA).',
+        '[01] courier-logistics-api — Motor de cotización aduanal (DGA) y trazabilidad logística con máquina de estados (Java 21 · Spring Boot · JPA).',
 
-    'GitHub: https://github.com/WilfredoAM22/courier-logistics-api',
+        'GitHub: https://github.com/WilfredoAM22/courier-logistics-api',
 
-    '[02] motor-conciliacion-pagos — Sistema distribuido para conciliación en tiempo real, idempotencia y partida doble (Java 21 · Kafka · Redis · PostgreSQL).',
+        '[02] motor-conciliacion-pagos — Sistema distribuido para conciliación en tiempo real, idempotencia y partida doble (Java 21 · Kafka · Redis · PostgreSQL).',
 
-    'GitHub: https://github.com/WilfredoAM22/courier-logistics-api',
-],
+        'GitHub: https://github.com/WilfredoAM22/motor-conciliacion-pagos',
+    ],
 
     projectList: [
         {
